@@ -1,0 +1,214 @@
+[
+  {
+    "version": "2.7",
+    "files": [
+      ".env.example",
+      "components.json",
+      "index.html",
+      "netlify.toml",
+      "netlify/functions/DatabaseDelete.ts",
+      "netlify/functions/DatabaseInsertBatch.ts",
+      "netlify/functions/DatabaseInsertSingle.ts",
+      "netlify/functions/DatabaseSelect.ts",
+      "netlify/functions/DatabaseSelectMaybeSingle.ts",
+      "netlify/functions/DatabaseUpdate.ts",
+      "netlify/functions/getUserInfo.ts",
+      "netlify/utils/handlers.ts",
+      "netlify/utils/jwt.ts",
+      "postcss.config.js",
+      "shared-node/crypto-polyfill.ts",
+      "shared-node/fetch-polyfill.ts",
+      "shared-node/formdata-polyfill.ts",
+      "shared-node/network.ts",
+      "shared-node/node-globals-polyfill.ts",
+      "shared/user.ts",
+      "src/App.tsx",
+      "src/components/AuthUtils.tsx",
+      "src/components/LoginForm.tsx",
+      "src/components/NutMessageOverlay.tsx",
+      "src/components/NutMessageToggle.tsx",
+      "src/components/RegistrationForm.tsx",
+      "src/components/ThemeToggle.tsx",
+      "src/components/ui/accordion.tsx",
+      "src/components/ui/alert-dialog.tsx",
+      "src/components/ui/alert.tsx",
+      "src/components/ui/aspect-ratio.tsx",
+      "src/components/ui/avatar.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/breadcrumb.tsx",
+      "src/components/ui/button-group.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/calendar.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/carousel.tsx",
+      "src/components/ui/chart.tsx",
+      "src/components/ui/checkbox.tsx",
+      "src/components/ui/collapsible.tsx",
+      "src/components/ui/command.tsx",
+      "src/components/ui/context-menu.tsx",
+      "src/components/ui/credenza.tsx",
+      "src/components/ui/dialog.tsx",
+      "src/components/ui/drawer.tsx",
+      "src/components/ui/dropdown-menu.tsx",
+      "src/components/ui/empty.tsx",
+      "src/components/ui/field.tsx",
+      "src/components/ui/form.tsx",
+      "src/components/ui/header.tsx",
+      "src/components/ui/hover-card.tsx",
+      "src/components/ui/input-group.tsx",
+      "src/components/ui/input-otp.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/item.tsx",
+      "src/components/ui/kdb.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/menubar.tsx",
+      "src/components/ui/navigation-menu.tsx",
+      "src/components/ui/pagination.tsx",
+      "src/components/ui/popover.tsx",
+      "src/components/ui/progress.tsx",
+      "src/components/ui/radio-group.tsx",
+      "src/components/ui/resizable.tsx",
+      "src/components/ui/scroll-area.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/separator.tsx",
+      "src/components/ui/sheet.tsx",
+      "src/components/ui/sidebar.tsx",
+      "src/components/ui/skeleton.tsx",
+      "src/components/ui/slider.tsx",
+      "src/components/ui/sonner.tsx",
+      "src/components/ui/spinner.tsx",
+      "src/components/ui/switch.tsx",
+      "src/components/ui/table.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/components/ui/toggle-group.tsx",
+      "src/components/ui/toggle.tsx",
+      "src/components/ui/tooltip.tsx",
+      "src/contexts/AuthProvider.tsx",
+      "src/contexts/ElementPickerProvider.tsx",
+      "src/hooks/redux.ts",
+      "src/hooks/use-mobile.tsx",
+      "src/hooks/useOAuthPopup.ts",
+      "src/hooks/useTheme.ts",
+      "src/lib/auth.ts",
+      "src/lib/backend.ts",
+      "src/lib/nut/Message.ts",
+      "src/lib/nut/NutAPI.ts",
+      "src/lib/nut/Response.ts",
+      "src/lib/nut/SendChatMessage.ts",
+      "src/lib/utils.ts",
+      "src/main.tsx",
+      "src/messages/detectedError.ts",
+      "src/messages/handler.ts",
+      "src/messages/interface.ts",
+      "src/messages/simulationData.ts",
+      "src/pages/AuthCallback.tsx",
+      "src/pages/Login.tsx",
+      "src/pages/NotFound404.tsx",
+      "src/pages/Register.tsx",
+      "src/store/slices/appApi.ts",
+      "src/store/slices/authSlice.ts",
+      "src/store/slices/databaseSlice.ts",
+      "src/store/slices/uiSlice.ts",
+      "src/ThemeProvider.tsx",
+      "src/types/database.ts",
+      "src/types/page.ts",
+      "src/vite-env.d.ts",
+      "tailwind.config.js",
+      "tests/e2e/homepage-accessibility.spec.ts",
+      "tests/fixtures/authFixture.ts",
+      "tests/keys/test-private.jwk",
+      "tests/keys/test-public.jwk",
+      "tsconfig.json",
+      "tsconfig.node.json",
+      "vite.config.ts"
+    ],
+    "path": "appTemplate"
+  },
+  {
+    "version": "0.1",
+    "files": [
+      "src/pages/blocks/HeroSections.tsx"
+    ],
+    "path": "blocks/pages/HeroSections"
+  },
+  {
+    "version": "0.1",
+    "files": [
+      "src/pages/blocks/Compact.tsx"
+    ],
+    "path": "blocks/pages/Compact"
+  },
+  {
+    "version": "0.1",
+    "files": [
+      "src/pages/blocks/Dashboard.tsx"
+    ],
+    "path": "blocks/pages/Dashboard"
+  },
+  {
+    "version": "0.5",
+    "files": [
+      "src/components/blocks/ConfirmDialogStack.tsx"
+    ],
+    "path": "blocks/stacks/ConfirmDialog/ConfirmDialogStack"
+  },
+  {
+    "version": "0.4",
+    "files": [
+      "src/components/blocks/InfoCard.tsx"
+    ],
+    "path": "blocks/components/InfoCard"
+  },
+  {
+    "version": "0.3",
+    "files": [
+      "src/store/slices/ModalState.ts"
+    ],
+    "path": "blocks/slices/ModalState"
+  },
+  {
+    "version": "0.2",
+    "files": [
+      "src/store/slices/ActiveRowState.ts"
+    ],
+    "path": "blocks/slices/ActiveRowState"
+  },
+  {
+    "version": "3.0",
+    "files": [
+      "src/components/blocks/RichTextWithImagesEditor.tsx",
+      "src/components/blocks/RichTextTypes.ts",
+      "src/components/blocks/LexicalRichTextEditor.tsx",
+      "src/components/blocks/lexical/nodes.ts",
+      "src/components/blocks/lexical/plugins.tsx",
+      "src/components/blocks/lexical/nodes/mention-node.tsx",
+      "src/components/blocks/lexical/nodes/image-node.tsx",
+      "src/components/blocks/lexical/plugins/toolbar-plugin.tsx",
+      "src/components/blocks/lexical/plugins/mentions-plugin.tsx",
+      "src/components/blocks/lexical/plugins/clickable-link-plugin.tsx",
+      "src/components/blocks/lexical/plugins/editable-plugin.tsx",
+      "src/components/blocks/lexical/plugins/link-dialog.tsx",
+      "src/components/blocks/lexical/plugins/blur-plugin.tsx",
+      "src/components/blocks/lexical/plugins/sync-state-plugin.tsx",
+      "src/components/blocks/lexical/themes/editor-theme.ts",
+      "src/components/blocks/lexical/themes/editor-theme.css",
+      "src/components/blocks/lexical/ui/content-editable.tsx"
+    ],
+    "path": "blocks/components/RichTextWithImagesEditor"
+  },
+  {
+    "version": "0.1",
+    "files": [
+      "src/components/blocks/InlineSelect.tsx"
+    ],
+    "path": "blocks/components/InlineSelect"
+  },
+  {
+    "version": "0.8",
+    "files": [
+      "src/components/blocks/AutocompleteInput.tsx"
+    ],
+    "path": "blocks/components/AutocompleteInput"
+  }
+]

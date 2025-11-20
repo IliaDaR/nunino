@@ -1,0 +1,170 @@
+<database>
+<table name='users'>
+<column name='id' type='uuid' indexed='true' />
+<column name='auth_user_id' type='text' indexed='true' />
+<column name='email' type='varchar' indexed='true' />
+<column name='provider' type='varchar' />
+<column name='name' type='varchar' />
+<column name='avatar_url' type='text' nullable='true' />
+<column name='verified' type='boolean' />
+<column name='anonymous' type='boolean' nullable='true' />
+<column name='created_at' type='timestamp' />
+<column name='updated_at' type='timestamp' />
+</table>
+<table name='tenants'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='type' type='varchar' />
+<column name='name' type='varchar' />
+<column name='slug' type='varchar' indexed='true' />
+<column name='city' type='varchar' />
+<column name='address' type='text' nullable='true' />
+<column name='description' type='text' nullable='true' />
+<column name='avatar_url' type='text' nullable='true' />
+<column name='cover_url' type='text' nullable='true' />
+<column name='status' type='varchar' />
+</table>
+<table name='tenant_users'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='tenant_id' type='uuid' indexed='true' foreign_table_id='tenants' />
+<column name='user_id' type='uuid' indexed='true' foreign_table_id='users' />
+<column name='role' type='varchar' />
+<column name='display_name' type='varchar' />
+<column name='telegram_id' type='varchar' nullable='true' indexed='true' />
+<column name='phone_encrypted' type='text' nullable='true' />
+<column name='is_active' type='boolean' />
+</table>
+<table name='services'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='tenant_id' type='uuid' indexed='true' foreign_table_id='tenants' />
+<column name='name' type='varchar' />
+<column name='price' type='integer' />
+<column name='duration_minutes' type='integer' />
+<column name='category' type='varchar' />
+<column name='description' type='text' nullable='true' />
+<column name='is_active' type='boolean' />
+<column name='sort_order' type='integer' />
+</table>
+<table name='customers'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='tenant_id' type='uuid' indexed='true' foreign_table_id='tenants' />
+<column name='name' type='varchar' />
+<column name='phone_encrypted' type='text' />
+<column name='phone_hash' type='varchar' indexed='true' />
+<column name='note' type='text' nullable='true' />
+</table>
+<table name='bookings'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='tenant_id' type='uuid' indexed='true' foreign_table_id='tenants' />
+<column name='service_id' type='uuid' indexed='true' foreign_table_id='services' />
+<column name='customer_id' type='uuid' nullable='true' indexed='true' foreign_table_id='customers' />
+<column name='date' type='date' indexed='true' />
+<column name='start_time' type='varchar' />
+<column name='end_time' type='varchar' />
+<column name='status' type='varchar' indexed='true' />
+<column name='client_name' type='varchar' />
+<column name='client_phone_encrypted' type='text' />
+<column name='client_phone_hash' type='varchar' indexed='true' />
+<column name='comment' type='text' nullable='true' />
+<column name='created_via' type='varchar' />
+<column name='created_ip' type='varchar' nullable='true' />
+</table>
+<table name='booking_tokens'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='booking_id' type='uuid' indexed='true' foreign_table_id='bookings' />
+<column name='token_hash' type='varchar' indexed='true' />
+<column name='type' type='varchar' />
+<column name='expires_at' type='timestamp' />
+<column name='used_at' type='timestamp' nullable='true' />
+</table>
+<table name='tenant_settings'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='tenant_id' type='uuid' indexed='true' foreign_table_id='tenants' />
+<column name='theme_id' type='varchar' />
+<column name='view_mode' type='varchar' />
+<column name='timezone' type='varchar' />
+<column name='notify_telegram_enabled' type='boolean' />
+<column name='notify_sms_enabled' type='boolean' />
+<column name='max_daily_bookings_per_phone' type='integer' />
+<column name='max_daily_bookings_per_ip' type='integer' />
+</table>
+<table name='weekly_schedules'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='tenant_id' type='uuid' indexed='true' foreign_table_id='tenants' />
+<column name='weekday' type='integer' />
+<column name='start_time' type='varchar' />
+<column name='end_time' type='varchar' />
+<column name='is_working' type='boolean' />
+</table>
+<table name='schedule_exceptions'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='tenant_id' type='uuid' indexed='true' foreign_table_id='tenants' />
+<column name='date' type='date' indexed='true' />
+<column name='start_time' type='varchar' nullable='true' />
+<column name='end_time' type='varchar' nullable='true' />
+<column name='is_day_off' type='boolean' />
+</table>
+<table name='blacklist_phones'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='tenant_id' type='uuid' indexed='true' foreign_table_id='tenants' />
+<column name='phone_hash' type='varchar' indexed='true' />
+<column name='reason' type='text' nullable='true' />
+</table>
+<table name='notification_logs'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='booking_id' type='uuid' nullable='true' indexed='true' foreign_table_id='bookings' />
+<column name='tenant_id' type='uuid' nullable='true' indexed='true' foreign_table_id='tenants' />
+<column name='recipient_type' type='varchar' />
+<column name='channel' type='varchar' />
+<column name='type' type='varchar' />
+<column name='status' type='varchar' indexed='true' />
+<column name='error_message' type='text' nullable='true' />
+<column name='sent_at' type='timestamp' nullable='true' />
+</table>
+<table name='tariffs'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='name' type='varchar' />
+<column name='price_monthly' type='integer' />
+<column name='max_masters' type='integer' />
+<column name='max_clients' type='integer' nullable='true' />
+<column name='max_bookings_per_month' type='integer' nullable='true' />
+<column name='themes_available' type='integer' />
+<column name='has_cover' type='boolean' />
+<column name='has_gallery' type='boolean' />
+<column name='has_sms' type='boolean' />
+</table>
+<table name='tenant_tariffs'>
+<column name='id' type='uuid' indexed='true' />
+<column name='created_at' type='timestamp' nullable='true' />
+<column name='updated_at' type='timestamp' nullable='true' />
+<column name='tenant_id' type='uuid' indexed='true' foreign_table_id='tenants' />
+<column name='tariff_id' type='uuid' indexed='true' foreign_table_id='tariffs' />
+<column name='started_at' type='timestamp' />
+<column name='expires_at' type='timestamp' indexed='true' />
+<column name='is_gift' type='boolean' />
+<column name='status' type='varchar' indexed='true' />
+</table>
+</database>
